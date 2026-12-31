@@ -1,0 +1,87 @@
+import { APP_DISCLAIMER, APP_NAME, PRIVACY_NOTICE_SHORT, REMINDER_DISCLAIMER } from '@expirea/shared';
+
+/**
+ * UI strings live here so they can be localized cleanly later.
+ * Government rules and guidance content are NEVER machine-translated.
+ */
+export const en = {
+  appName: APP_NAME,
+  disclaimer: APP_DISCLAIMER,
+  reminderDisclaimer: REMINDER_DISCLAIMER,
+  privacyNoticeShort: PRIVACY_NOTICE_SHORT,
+  skipToMain: 'Skip to main content',
+  nav: {
+    home: 'Home',
+    documents: 'Documents',
+    compare: 'Compare',
+    myDocuments: 'My Documents',
+    records: 'Records',
+    assistant: 'What to do?',
+    admin: 'Admin',
+    privacy: 'Privacy',
+    styleguide: 'Styleguide',
+    login: 'Login',
+    logout: 'Logout',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+    switchToDark: 'Switch to dark theme',
+    switchToLight: 'Switch to light theme',
+  },
+  status: {
+    expired: 'Expired',
+    urgent: 'Urgent',
+    upcoming: 'Upcoming',
+    valid: 'Valid',
+    unverified: 'Unverified',
+    verified: 'Verified',
+    stale: 'Needs review',
+    notYetVerified: 'Not yet verified',
+  },
+  common: {
+    loading: 'Loading...',
+    retry: 'Try again',
+    cancel: 'Cancel',
+    save: 'Save',
+    delete: 'Delete',
+    edit: 'Edit',
+    close: 'Close',
+    clearAll: 'Clear all',
+    confirmDelete: 'Confirm delete',
+    previous: 'Previous',
+    next: 'Next',
+    backToDocuments: 'Back to Documents',
+  },
+  footer: {
+    tagline: 'Compare document-expiry rules, follow step-by-step checklists, and track your own dates.',
+    noNumbers: 'Expirea never asks for document numbers, ID scans, or Aadhaar/PAN/passport numbers.',
+  },
+  auth: {
+    loginTitle: 'Sign in to Expirea',
+    registerTitle: 'Create an Expirea account',
+    loginTab: 'Login',
+    registerTab: 'Register',
+    nameLabel: 'Full name',
+    emailLabel: 'Email address',
+    passwordLabel: 'Password',
+    submitLogin: 'Sign in',
+    submitRegister: 'Create account',
+  },
+  home: {
+    heroTitle: 'Track document expiry dates with calm, clear guidance.',
+    heroSubtitle:
+      'Compare rules in one place, follow step-by-step checklists, record your decisions, and receive app-level reminders without storing any ID numbers.',
+    ctaBrowse: 'Browse documents',
+    ctaWizard: 'What should I do?',
+    ctaLogin: 'Sign in / Register',
+    catalogPreview: 'Document guidance catalog',
+    dashboardTitle: 'Your expiry dashboard',
+    nextAction: 'Next recommended action',
+    upcomingList: 'Upcoming & expired dates',
+    timelineTitle: 'Reminder timeline',
+  },
+  notFound: {
+    title: 'Page not found',
+    description: 'The page you requested does not exist or may have moved.',
+    backHome: 'Return Home',
+  },
+} as const;
