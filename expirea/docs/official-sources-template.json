@@ -1,0 +1,122 @@
+{
+  "_instructions": "Fill every field below strictly from an official government source before changing status from 'unverified' to 'verified'. A record cannot be verified without at least one valid https sourceUrl and a YYYY-MM-DD lastVerified date.",
+  "documents": [
+    {
+      "slug": "passport",
+      "name": "Passport",
+      "category": "Travel & Identity",
+      "region": "FILL_FROM_OFFICIAL_SOURCE",
+      "authority": "FILL_FROM_OFFICIAL_SOURCE",
+      "summary": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityRule": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityDays": null,
+      "renewalWindow": "FILL_FROM_OFFICIAL_SOURCE",
+      "steps": [
+        {
+          "order": 1,
+          "title": "FILL_STEP_TITLE",
+          "detail": "FILL_STEP_DETAIL"
+        }
+      ],
+      "requiredItems": ["FILL_REQUIRED_ITEM"],
+      "fee": {
+        "amount": null,
+        "currency": "INR",
+        "notes": "FILL_FROM_OFFICIAL_SOURCE"
+      },
+      "sources": [
+        {
+          "sourceName": "FILL_OFFICIAL_PORTAL_NAME",
+          "sourceUrl": ""
+        }
+      ],
+      "lastVerified": null,
+      "status": "unverified"
+    },
+    {
+      "slug": "driving-licence",
+      "name": "Driving Licence",
+      "category": "Transport",
+      "region": "FILL_FROM_OFFICIAL_SOURCE",
+      "authority": "FILL_FROM_OFFICIAL_SOURCE",
+      "summary": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityRule": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityDays": null,
+      "renewalWindow": "FILL_FROM_OFFICIAL_SOURCE",
+      "steps": [],
+      "requiredItems": [],
+      "fee": { "amount": null, "currency": "INR", "notes": "FILL_FROM_OFFICIAL_SOURCE" },
+      "sources": [],
+      "lastVerified": null,
+      "status": "unverified"
+    },
+    {
+      "slug": "vehicle-pollution-certificate",
+      "name": "Vehicle Pollution Certificate",
+      "category": "Transport",
+      "region": "FILL_FROM_OFFICIAL_SOURCE",
+      "authority": "FILL_FROM_OFFICIAL_SOURCE",
+      "summary": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityRule": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityDays": null,
+      "renewalWindow": "FILL_FROM_OFFICIAL_SOURCE",
+      "steps": [],
+      "requiredItems": [],
+      "fee": { "amount": null, "currency": "INR", "notes": "FILL_FROM_OFFICIAL_SOURCE" },
+      "sources": [],
+      "lastVerified": null,
+      "status": "unverified"
+    },
+    {
+      "slug": "vehicle-insurance",
+      "name": "Vehicle Insurance",
+      "category": "Transport",
+      "region": "FILL_FROM_OFFICIAL_SOURCE",
+      "authority": "FILL_FROM_OFFICIAL_SOURCE",
+      "summary": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityRule": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityDays": null,
+      "renewalWindow": "FILL_FROM_OFFICIAL_SOURCE",
+      "steps": [],
+      "requiredItems": [],
+      "fee": { "amount": null, "currency": "INR", "notes": "FILL_FROM_OFFICIAL_SOURCE" },
+      "sources": [],
+      "lastVerified": null,
+      "status": "unverified"
+    },
+    {
+      "slug": "income-certificate",
+      "name": "Income Certificate",
+      "category": "Civic & Revenue",
+      "region": "FILL_FROM_OFFICIAL_SOURCE",
+      "authority": "FILL_FROM_OFFICIAL_SOURCE",
+      "summary": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityRule": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityDays": null,
+      "renewalWindow": "FILL_FROM_OFFICIAL_SOURCE",
+      "steps": [],
+      "requiredItems": [],
+      "fee": { "amount": null, "currency": "INR", "notes": "FILL_FROM_OFFICIAL_SOURCE" },
+      "sources": [],
+      "lastVerified": null,
+      "status": "unverified"
+    },
+    {
+      "slug": "voter-id",
+      "name": "Voter ID",
+      "category": "Civic & Identity",
+      "region": "FILL_FROM_OFFICIAL_SOURCE",
+      "authority": "FILL_FROM_OFFICIAL_SOURCE",
+      "summary": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityRule": "FILL_FROM_OFFICIAL_SOURCE",
+      "validityDays": null,
+      "renewalWindow": "FILL_FROM_OFFICIAL_SOURCE",
+      "steps": [],
+      "requiredItems": [],
+      "fee": { "amount": null, "currency": "INR", "notes": "FILL_FROM_OFFICIAL_SOURCE" },
+      "sources": [],
+      "lastVerified": null,
+      "status": "unverified"
+    }
+  ]
+}
