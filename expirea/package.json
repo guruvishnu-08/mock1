@@ -21,10 +21,13 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm run build --workspace=@expirea/shared && npm run test --workspace=@expirea/shared && npm run test --workspace=@expirea/server && npm run test --workspace=@expirea/client"
+    "test": "npm run build --workspace=@expirea/shared && npm run test --workspace=@expirea/shared && npm run test --workspace=@expirea/server && npm run test --workspace=@expirea/client",
+    "test:e2e": "playwright test",
+    "seed": "npm run seed --workspace=@expirea/server"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",
+    "@playwright/test": "^1.50.0",
     "concurrently": "^9.1.2",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.0.1",
