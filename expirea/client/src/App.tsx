@@ -1,91 +1,100 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { APP_DISCLAIMER, APP_NAME, type HealthResponse } from '@expirea/shared';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { ToastProvider } from './contexts/ToastContext';
+import { AuthProvider } from './contexts/AuthContext';
+import { CompareProvider } from './contexts/CompareContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Layout } from './components/Layout';
+import { AdminRoute, ProtectedRoute } from './components/ProtectedRoute';
+import { Skeleton } from './components/ui/Skeleton';
 
-type ApiState =
-  | { kind: 'loading' }
-  | { kind: 'ready'; data: HealthResponse }
-  | { kind: 'unavailable' };
+const HomePage = lazy(() => import('./pages/HomePage'));
+const DocumentsPage = lazy(() => import('./pages/DocumentsPage'));
+const DocumentDetailPage = lazy(() => import('./pages/DocumentDetailPage'));
+const ComparePage = lazy(() => import('./pages/ComparePage'));
+const MyDocumentsPage = lazy(() => import('./pages/MyDocumentsPage'));
+const RecordsPage = lazy(() => import('./pages/RecordsPage'));
+const AssistantPage = lazy(() => import('./pages/AssistantPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const StyleguidePage = lazy(() => import('./pages/StyleguidePage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
-export function HomePage() {
-  const [apiState, setApiState] = useState<ApiState>({ kind: 'loading' });
-
-  useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL ?? '/api';
-    let cancelled = false;
-
-    fetch(`${apiBase}/health`)
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error(`Health check failed: ${response.status}`);
-        }
-        return (await response.json()) as HealthResponse;
-      })
-      .then((data) => {
-        if (!cancelled) {
-          setApiState({ kind: 'ready', data });
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setApiState({ kind: 'unavailable' });
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+function PageFallback() {
   return (
-    <section className="card">
-      <h2>Welcome to {APP_NAME}</h2>
-      <p>
-        Workspace scaffold is ready. Upcoming phases will add document-expiry guidance comparison,
-        step-by-step checklists, personal expiry tracking, and decision logs.
-      </p>
-      <div className="status-row">
-        <span>API status:</span>
-        {apiState.kind === 'loading' && <span>Checking...</span>}
-        {apiState.kind === 'ready' && (
-          <span className="status-ok">
-            Connected ({apiState.data.status}, {apiState.data.date})
-          </span>
-        )}
-        {apiState.kind === 'unavailable' && <span className="status-error">Unavailable</span>}
-      </div>
-    </section>
+    <div className="stack-md" aria-busy="true" aria-label="Loading page">
+      <Skeleton height="2rem" width="45%" />
+      <Skeleton height="8rem" />
+    </div>
   );
 }
 
-export function AppShell() {
+export function AppRoutes() {
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <div className="app-header-inner">
-          <h1 className="brand">{APP_NAME}</h1>
-        </div>
-      </header>
-      <main className="app-main">
+    <Layout>
+      <Suspense fallback={<PageFallback />}>
         <Routes>
-          <Route path="*" element={<HomePage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/documents" element={<DocumentsPage />} />
+          <Route path="/documents/:slug" element={<DocumentDetailPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/assistant" element={<AssistantPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/styleguide" element={<StyleguidePage />} />
+          <Route
+            path="/my-documents"
+            element={
+              <ProtectedRoute>
+                <MyDocumentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/records"
+            element={
+              <ProtectedRoute>
+                <RecordsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminPage />
+              </AdminRoute>
+            }
+          />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
-      </main>
-      <footer className="app-footer">
-        <div className="app-footer-inner">
-          <div className="disclaimer-box" role="note">
-            {APP_DISCLAIMER}
-          </div>
-        </div>
-      </footer>
-    </div>
+      </Suspense>
+    </Layout>
+  );
+}
+
+export function AppProviders({ children }: { children: React.ReactNode }) {
+  return (
+    <ErrorBoundary>
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <CompareProvider>{children}</CompareProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }
 
 export function App() {
   return (
     <BrowserRouter>
-      <AppShell />
+      <AppProviders>
+        <AppRoutes />
+      </AppProviders>
     </BrowserRouter>
   );
 }
