@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { ToastProvider } from './contexts/ToastContext';
 import { AuthProvider } from './contexts/AuthContext';
@@ -90,11 +91,12 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 }
 
 export function App() {
+  const Router = Capacitor.isNativePlatform() ? HashRouter : BrowserRouter;
   return (
-    <BrowserRouter>
+    <Router>
       <AppProviders>
         <AppRoutes />
       </AppProviders>
-    </BrowserRouter>
+    </Router>
   );
 }

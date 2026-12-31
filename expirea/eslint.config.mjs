@@ -19,7 +19,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['shared/**/*.ts', 'server/**/*.ts'],
+    files: ['shared/**/*.ts', 'server/**/*.ts', 'client/*.config.ts'],
     languageOptions: {
       ecmaVersion: 2022,
       globals: {

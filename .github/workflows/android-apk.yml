@@ -1,0 +1,91 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'expirea/client/**'
+      - 'expirea/shared/**'
+      - 'expirea/package.json'
+      - 'expirea/package-lock.json'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: expirea/package-lock.json
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        working-directory: expirea
+        run: npm ci
+
+      - name: Build shared and web client
+        working-directory: expirea
+        env:
+          VITE_CAPACITOR: 'true'
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || '/api' }}
+        run: |
+          npm run build --workspace=@expirea/shared
+          npm run build --workspace=@expirea/client
+
+      - name: Add and sync Capacitor Android project
+        working-directory: expirea/client
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build debug APK with Gradle
+        working-directory: expirea/client/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Stage shareable APK
+        run: |
+          mkdir -p dist-apk
+          cp expirea/client/android/app/build/outputs/apk/debug/app-debug.apk dist-apk/expirea-debug.apk
+
+      - name: Upload APK workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: expirea-debug-apk
+          path: dist-apk/expirea-debug.apk
+          if-no-files-found: error
+
+      - name: Publish shareable APK GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Expirea Android APK (Latest)
+          body: |
+            Shareable debug APK for **Expirea** (built automatically from commit `${{ github.sha }}` by GitHub Actions).
+
+            > **Disclaimer:** Expirea is an information tool, not a government service. Unverified records display `[SAMPLE]` values and an **Unverified** badge.
+          draft: false
+          prerelease: false
+          files: dist-apk/expirea-debug.apk
