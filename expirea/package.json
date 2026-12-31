@@ -1,0 +1,38 @@
+{
+  "name": "expirea",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Expirea — step-by-step document expiry guidance and personal expiry tracking (information tool, not a government service).",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "predev": "npm run build --workspace=@expirea/shared",
+    "dev": "concurrently -k -n server,client -c cyan,green \"npm run dev --workspace=@expirea/server\" \"npm run dev --workspace=@expirea/client\"",
+    "build": "npm run build --workspace=@expirea/shared && npm run build --workspace=@expirea/server && npm run build --workspace=@expirea/client",
+    "typecheck": "npm run build --workspace=@expirea/shared && npm run typecheck --workspace=@expirea/server && npm run typecheck --workspace=@expirea/client",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build --workspace=@expirea/shared && npm run test --workspace=@expirea/shared && npm run test --workspace=@expirea/server && npm run test --workspace=@expirea/client"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.18",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0"
+  }
+}
